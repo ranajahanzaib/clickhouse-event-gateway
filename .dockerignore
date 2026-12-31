@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+gateway-metadata.json*
+PLAN.md
+dist
+**/__pycache__
