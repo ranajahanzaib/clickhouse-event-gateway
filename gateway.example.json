@@ -1,0 +1,25 @@
+{
+  "listen": "127.0.0.1:8080",
+  "metadata": "gateway-metadata.json",
+  "batch": {
+    "workers": 4,
+    "queue_rows": 100000,
+    "queue_bytes": 268435456,
+    "tenant_rows": 10000,
+    "tenant_bytes": 67108864,
+    "flush_rows": 10000,
+    "flush_bytes": 8388608,
+    "interval_ms": 500,
+    "adaptive": false
+  },
+  "limits": {
+    "rate": 20000,
+    "burst": 100000,
+    "concurrent": 16,
+    "query_rate": 10,
+    "query_burst": 20,
+    "late_hours": 8760,
+    "future_seconds": 300
+  },
+  "retention": { "hot_days": 14, "total_days": 365, "tiered": false }
+}
