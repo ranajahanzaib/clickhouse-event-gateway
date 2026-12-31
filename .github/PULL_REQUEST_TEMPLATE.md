@@ -1,10 +1,7 @@
-Fixes #<issue_number_goes_here>
+## Summary
 
-> It's a good idea to open an issue first for discussion.
+## Verification
 
-**Description**
-A brief summary of what this PR does and why.
-
-- [ ] Tests pass
-- [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+- [ ] Relevant tests pass
+- [ ] Documentation reflects behavior changes
+- [ ] Compatibility implications are described

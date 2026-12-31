@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+<title id="title">ClickHouse Event Gateway running locally</title>
+<desc id="desc">Authentic terminal output showing gateway version, tenant and schema listing, successful event insertion, a tenant-scoped aggregate, schema validation rejection, migration status and readiness.</desc>
+<rect width="1120" height="760" fill="#0b1118"/>
+<rect x="34" y="28" width="1052" height="704" rx="12" fill="#111a23" stroke="#334454"/>
+<path d="M34 40a12 12 0 0 1 12-12h1028a12 12 0 0 1 12 12v42H34z" fill="#192531"/>
+<circle cx="58" cy="53" r="6" fill="#d97979"/><circle cx="80" cy="53" r="6" fill="#c9a65c"/><circle cx="102" cy="53" r="6" fill="#63b68c"/>
+<text x="560" y="59" text-anchor="middle" fill="#b8c7d4" font-family="system-ui,sans-serif" font-size="14">Gateway CLI · native ClickHouse</text>
+<text x="62" y="112" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ gateway version</text>
+<text x="62" y="135" fill="#77d4bc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">gateway 0.1.0</text>
+<text x="62" y="158" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14"></text>
+<text x="62" y="188" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ gateway tenant list --output table</text>
+<text x="62" y="211" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">ID        NAME      DISABLED</text>
+<text x="62" y="234" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">showcase  showcase  false</text>
+<text x="62" y="257" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14"></text>
+<text x="62" y="287" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ gateway schema list</text>
+<text x="62" y="310" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">{&quot;showcase/product_analytics&quot;:[{&quot;stream&quot;:&quot;product_analytics&quot;,&quot;version&quot;:1,&quot;fields&quot;:{&quot;amount&quot;:{&quot;type&quot;:&quot;number&quot;,&quot;requir</text>
+<text x="62" y="333" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">ed&quot;:true}}}],&quot;showcase/showcase_analytics&quot;:[{&quot;stream&quot;:&quot;showcase_analytics&quot;,&quot;version&quot;:1,&quot;fields&quot;:{&quot;amount&quot;:{&quot;type&quot;:&quot;n</text>
+<text x="62" y="356" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">umber&quot;,&quot;required&quot;:true}}}],&quot;showcase/showcase_final&quot;:[{&quot;stream&quot;:&quot;showcase_final&quot;,&quot;version&quot;:1,&quot;fields&quot;:{&quot;amount&quot;:{&quot;ty</text>
+<text x="62" y="379" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">pe&quot;:&quot;number&quot;,&quot;required&quot;:true}}}]}</text>
+<text x="62" y="402" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14"></text>
+<text x="62" y="432" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ POST /v1/events (bearer token omitted)</text>
+<text x="62" y="455" fill="#77d4bc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">200 {&quot;inserted&quot;:1}</text>
+<text x="62" y="478" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">POST /v1/aggregate 200 [{&quot;bucket&quot;:&quot;2026-12-20T14:00:00Z&quot;,&quot;count&quot;:1,&quot;event_type&quot;:&quot;checkout_completed&quot;,&quot;sum_amount&quot;:49</text>
+<text x="62" y="501" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">.99}]</text>
+<text x="62" y="524" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">POST invalid schema 422 {&quot;detail&quot;:&quot;unknown field unknown&quot;,&quot;error&quot;:&quot;invalid event&quot;,&quot;index&quot;:0}</text>
+<text x="62" y="547" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14"></text>
+<text x="62" y="577" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ gateway migrate status</text>
+<text x="62" y="600" fill="#77d4bc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">applied migrations: 5</text>
+<text x="62" y="623" fill="#d5dee7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14"></text>
+<text x="62" y="653" fill="#a8bac9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">$ GET /readyz</text>
+<text x="62" y="676" fill="#77d4bc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">{&quot;status&quot;:&quot;ready&quot;}</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-labelledby="title desc">
+<title id="title">Verified ingestion and aggregation response</title>
+<desc id="desc">Actual local API responses show a successful insert, a count and sum aggregation, and a rejected event containing an unknown schema field.</desc>
+<rect width="1120" height="310" rx="12" fill="#111a23" stroke="#334454"/>
+<text x="30" y="48" fill="#8cdbed" font-family="system-ui,sans-serif" font-size="19">Live API workflow · local ClickHouse</text>
+<text x="30" y="95" fill="#b8c7d4" font-family="ui-monospace,monospace" font-size="15">POST /v1/events</text>
+<text x="30" y="121" fill="#77d4bc" font-family="ui-monospace,monospace" font-size="15">200 {"inserted":1}</text>
+<text x="30" y="165" fill="#b8c7d4" font-family="ui-monospace,monospace" font-size="15">POST /v1/aggregate</text>
+<text x="30" y="191" fill="#77d4bc" font-family="ui-monospace,monospace" font-size="15">200 [{"bucket":"2026-12-20T14:00:00Z","count":1,"event_type":"checkout_completed","sum_amount":49.99}]</text>
+<text x="30" y="235" fill="#b8c7d4" font-family="ui-monospace,monospace" font-size="15">POST invalid schema</text>
+<text x="30" y="261" fill="#e4b56a" font-family="ui-monospace,monospace" font-size="15">422 {"detail":"unknown field unknown","error":"invalid event","index":0}</text>
+</svg>

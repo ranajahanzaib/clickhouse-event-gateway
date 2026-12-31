@@ -1,0 +1,19 @@
+[Unit]
+Description=ClickHouse event gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gateway
+Group=gateway
+WorkingDirectory=/var/lib/gateway
+EnvironmentFile=/etc/gateway/environment
+ExecStart=/usr/local/bin/gateway serve --listen 127.0.0.1:8080 --metadata /var/lib/gateway/metadata.json
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gateway
+
+[Install]
+WantedBy=multi-user.target

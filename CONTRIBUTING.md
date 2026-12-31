@@ -1,46 +1,22 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions are welcome. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Install Go 1.27.5 and Docker Compose. The [quickstart](README.md#quickstart) explains how to start ClickHouse.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```bash
+make check
+docker compose up -d --wait clickhouse
+make integration
+docker compose down
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+Integration tests use the local ClickHouse instance. Add tests for behavior changes and run the race detector when changing concurrency code.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Changes
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+Open a pull request with a concise description of the problem, the approach and the verification performed. Use clear Conventional Commit messages. For bugs, include reproduction steps, expected behavior and relevant redacted logs.
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
-
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
-
-6. **Push Changes**: Push your changes to your fork:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Report vulnerabilities privately using the [security policy](SECURITY.md). Do not include credentials or private event payloads in issues, logs or pull requests.

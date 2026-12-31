@@ -1,0 +1,24 @@
+<clickhouse>
+  <storage_configuration>
+    <disks>
+      <r2>
+        <type>object_storage</type>
+        <object_storage_type>s3</object_storage_type>
+        <metadata_type>local</metadata_type>
+        <endpoint from_env="R2_S3_BUCKET_PREFIX_URL"/>
+        <access_key_id from_env="R2_ACCESS_KEY_ID"/>
+        <secret_access_key from_env="R2_SECRET_ACCESS_KEY"/>
+        <region>auto</region>
+      </r2>
+    </disks>
+    <policies>
+      <hot_cold>
+        <volumes>
+          <hot><disk>default</disk></hot>
+          <cold><disk>r2</disk></cold>
+        </volumes>
+        <move_factor>0</move_factor>
+      </hot_cold>
+    </policies>
+  </storage_configuration>
+</clickhouse>

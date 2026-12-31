@@ -1,0 +1,7 @@
+{
+  "Stream": "product_analytics",
+  "Version": 1,
+  "Fields": {
+    "amount": { "Type": "number", "Required": true }
+  }
+}
