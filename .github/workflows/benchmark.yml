@@ -1,0 +1,47 @@
+name: Benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      events:
+        description: Event count
+        default: "1000000"
+        required: true
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: "1.27.5"
+      - name: Generate local database password
+        run: |
+          password="$(openssl rand -hex 32)"
+          echo "::add-mask::$password"
+          echo "CLICKHOUSE_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "CLICKHOUSE_USER=gateway" >> "$GITHUB_ENV"
+      - run: docker compose up -d --wait clickhouse
+      - name: Run workload
+        env:
+          EVENTS: ${{ inputs.events }}
+        run: |
+          go build -o /tmp/gateway ./cmd/gateway
+          /tmp/gateway migrate up
+          /tmp/gateway tenant create bench
+          echo '{"Stream":"benchmark","Version":1,"Fields":{"value":{"Type":"number","Required":true}}}' > /tmp/schema.json
+          /tmp/gateway schema create --tenant bench --file /tmp/schema.json
+          export GATEWAY_TOKEN="$(/tmp/gateway token create --tenant bench --scope ingest)"
+          echo '{"batch":{"flush_rows":500,"interval_ms":5}}' > /tmp/gateway-config.json
+          /tmp/gateway serve --config /tmp/gateway-config.json &
+          pid=$!
+          trap 'kill $pid || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/readyz && break || sleep 1; done
+          go run ./benchmarks/generator -events "$EVENTS" -commit "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: benchmark
+          path: benchmarks/reports/
+      - if: always()
+        run: docker compose down -v

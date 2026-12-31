@@ -1,33 +1,59 @@
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate local database password
+        run: |
+          password="$(openssl rand -hex 32)"
+          echo "::add-mask::$password"
+          echo "CLICKHOUSE_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "CLICKHOUSE_USER=gateway" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.27.5'
+          cache: true
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.28.0
+      - run: gitleaks git --redact --no-banner
+      - run: gitleaks dir . --redact --no-banner
+      - run: go mod verify
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - run: govulncheck ./...
+      - run: make check
+      - run: docker compose up -d --wait clickhouse
+      - run: make integration
+      - if: always()
+        run: docker compose down -v
   build:
     runs-on: ubuntu-latest
-
+    strategy:
+      matrix:
+        os: [linux, darwin, windows]
+        arch: [amd64, arm64]
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
-          node-version: 20
-
-      # Uncomment and adjust the steps below to match your project's setup
-
-      # - name: Install dependencies
-      #   run: npm ci
-
-      # - name: Lint
-      #   run: npm run lint
-
-      # - name: Run tests
-      #   run: npm test
-
-      # - name: Build
-      #   run: npm run build
+          go-version: '1.27.5'
+      - name: Build
+        env:
+          GOOS: ${{ matrix.os }}
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+        run: |
+          mkdir -p dist
+          go build -trimpath -o dist/gateway-${GOOS}-${GOARCH} ./cmd/gateway
+          sha256sum dist/gateway-* > dist/checksums.txt
+          go list -m -json all > dist/modules.json
+          go version > dist/build-metadata.txt
+          python3 scripts/sbom.py < dist/modules.json > dist/sbom.spdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gateway-${{ matrix.os }}-${{ matrix.arch }}
+          path: dist/
