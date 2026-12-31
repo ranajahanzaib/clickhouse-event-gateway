@@ -1,0 +1,15 @@
+{
+  "Events": 1000000,
+  "Requests": 2000,
+  "Rejected": 0,
+  "Seconds": 144.334740584,
+  "Rate": 6928.338915176278,
+  "P50": 69.36,
+  "P95": 86.762,
+  "P99": 121.498,
+  "OS": "darwin",
+  "Arch": "arm64",
+  "Go": "go1.27.5",
+  "Commit": "f045fe3adc54f52af9a87df6560c43c78efc3e2b",
+  "Seed": 42
+}

@@ -1,0 +1,6 @@
+{
+  "workers": 4,
+  "batch": 500,
+  "seed": 42,
+  "read_mode": "raw"
+}

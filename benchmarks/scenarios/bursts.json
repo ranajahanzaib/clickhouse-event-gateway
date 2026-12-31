@@ -1,0 +1,7 @@
+{
+  "workers": 16,
+  "batch": 500,
+  "seed": 42,
+  "burst_batches": 100,
+  "burst_pause_seconds": 1
+}

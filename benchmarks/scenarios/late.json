@@ -1,0 +1,6 @@
+{
+  "workers": 8,
+  "batch": 500,
+  "late": true,
+  "seed": 42
+}

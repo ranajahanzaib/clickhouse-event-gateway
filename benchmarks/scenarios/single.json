@@ -1,0 +1,5 @@
+{
+  "workers": 1,
+  "batch": 500,
+  "seed": 42
+}

@@ -1,0 +1,6 @@
+{
+  "workers": 16,
+  "batch": 500,
+  "skew": true,
+  "seed": 42
+}

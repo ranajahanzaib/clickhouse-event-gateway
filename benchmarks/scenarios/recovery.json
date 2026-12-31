@@ -1,0 +1,6 @@
+{
+  "workers": 8,
+  "batch": 500,
+  "seed": 42,
+  "external_condition": "Controlled ClickHouse restart by operator"
+}

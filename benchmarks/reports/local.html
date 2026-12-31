@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Gateway benchmark</title>
+<style>body{background:#161b22;color:#e6edf3;font:16px/1.6 system-ui;max-width:900px;margin:4rem auto;padding:0 1rem}h1,h2{color:#8cdbed}table{border-collapse:collapse;width:100%}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #47515d}.bar{background:#4bb9c8;height:12px;min-width:1px}a{color:#8cdbed}svg{margin:1rem 0}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<h1>Gateway benchmark</h1><p>darwin / arm64 · go1.27.5 · commit f045fe3adc54f52af9a87df6560c43c78efc3e2b · seed 42</p>
+<h2>Ingestion</h2><table><tr><th>Metric</th><th>Value</th></tr><tr><td>Inserted events</td><td>1000000</td></tr><tr><td>Events/s</td><td>6928.34</td></tr><tr><td>Seconds</td><td>144.33</td></tr><tr><td>Rejected events</td><td>0</td></tr></table>
+<h2>Request latency</h2>
+<svg role="img" aria-label="Request latency percentiles in milliseconds, with values in the following table" viewBox="0 0 320 90" style="width:100%;max-width:640px">
+<g fill="#e6edf3" font-size="12"><text x="0" y="17">p50</text><text x="0" y="47">p95</text><text x="0" y="77">p99</text></g>
+<g fill="#4bb9c8"><rect x="35" y="5" height="16" width="159.8"/><rect x="35" y="35" height="16" width="199.9"/><rect x="35" y="65" height="16" width="280.0"/></g></svg>
+<table><tr><th>Percentile</th><th>Milliseconds</th></tr><tr><td>p50</td><td>69.36</td></tr><tr><td>p95</td><td>86.76</td></tr><tr><td>p99</td><td>121.50</td></tr></table>
+
+<h2>Native insert baseline</h2><p>Separate 200-event direct database runs, without HTTP or gateway batching.</p>
+<table><tr><th>Mode</th><th>Events</th><th>Events/s</th><th>Seconds</th></tr>
+<tr><td>Row by row</td><td>200</td><td>14.42</td><td>13.874</td></tr>
+<tr><td>Batch</td><td>200</td><td>2762.55</td><td>0.072</td></tr></table>
+<p><a href="native-row.json">Row results</a> · <a href="native-batch.json">Batch results</a></p>
+
+<h2>Method</h2><p>Sequential HTTP batches measured end to end. Failed requests count as rejected. No warm-up is excluded. Results depend on the deployment.</p><p><a href="local.json">Raw results</a></p></html>
